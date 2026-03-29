@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ALUMAYER INDIA | Admin Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F0F4FA 0%, #E8F0FE 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-container { width: 100%; max-width: 420px; }
+        .login-card {
+            background: white;
+            border-radius: 28px;
+            padding: 40px 36px;
+            box-shadow: 0 20px 35px -10px rgba(37, 99, 235, 0.1);
+            border: 1px solid #E2E8F0;
+        }
+        .logo-section { text-align: center; margin-bottom: 32px; }
+        .logo-wrapper { width: 70px; height: 70px; margin: 0 auto 20px; background: #2563EB; border-radius: 20px; display: flex; align-items: center; justify-content: center; }
+        .logo-wrapper img { width: 45px; filter: brightness(0) invert(1); }
+        .logo-section h1 { font-size: 1.4rem; font-weight: 700; color: #1A2C3E; margin-bottom: 6px; }
+        .logo-section p { color: #6C7F94; font-size: 0.85rem; }
+        
+        .error-message { background: #FEF2F2; border-left: 4px solid #EF4444; border-radius: 12px; padding: 12px 16px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; color: #DC2626; font-size: 0.85rem; }
+        .form-group { margin-bottom: 24px; }
+        .form-label { display: block; font-size: 0.85rem; font-weight: 500; color: #1A2C3E; margin-bottom: 8px; }
+        .input-wrapper { position: relative; display: flex; align-items: center; }
+        .input-icon { position: absolute; left: 16px; color: #94A3B8; }
+        .form-input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 1px solid #E2E8F0;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            background: white;
+        }
+        .form-input:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .password-toggle { position: absolute; right: 16px; background: none; border: none; color: #94A3B8; cursor: pointer; }
+        .options-row { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 28px; }
+        .remember-checkbox { display: flex; align-items: center; gap: 8px; color: #5A6E85; font-size: 0.85rem; cursor: pointer; }
+        .checkbox-custom { width: 18px; height: 18px; border: 2px solid #CBD5E1; border-radius: 4px; display: inline-block; position: relative; }
+        input[type="checkbox"]:checked + .checkbox-custom { background: #2563EB; border-color: #2563EB; }
+        input[type="checkbox"]:checked + .checkbox-custom::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 10px; }
+        .forgot-link { color: #2563EB; text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #2563EB;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .login-btn:hover { background: #1D4ED8; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,0.2); }
+        .security-badge { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 16px; background: #F8FAFC; border-radius: 16px; border: 1px solid #E2E8F0; }
+        .security-badge i { font-size: 1.4rem; color: #10B981; }
+        .security-badge h4 { font-size: 0.85rem; color: #1A2C3E; margin-bottom: 2px; }
+        .security-badge p { font-size: 0.7rem; color: #6C7F94; }
+        .footer { text-align: center; margin-top: 24px; color: #94A3B8; font-size: 0.75rem; }
+        @media (max-width: 480px) { .login-card { padding: 32px 24px; } }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo-wrapper"><img src="{{ url_for('static', filename='logo.png') }}" alt="Alumayer India"></div>
+                <h1>ALUMAYER INDIA</h1>
+                <p>Document Management System</p>
+            </div>
+            {% if error %}<div class="error-message"><i class="fas fa-exclamation-triangle"></i><span>{{ error }}</span></div>{% endif %}
+            <form method="post">
+                <div class="form-group"><label class="form-label">Admin Password</label><div class="input-wrapper"><i class="fas fa-lock input-icon"></i><input type="password" name="password" class="form-input" placeholder="Enter admin password" required autofocus><button type="button" class="password-toggle" onclick="togglePassword()"><i class="far fa-eye" id="toggleIcon"></i></button></div></div>
+                <div class="options-row"><label class="remember-checkbox"><input type="checkbox" name="remember" style="display: none;"><span class="checkbox-custom"></span><span>Remember me</span></label><a href="#" class="forgot-link" onclick="showHelp()">Need help?</a></div>
+                <button type="submit" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+            </form>
+            <div class="security-badge"><i class="fas fa-shield-alt"></i><div><h4>🔒 Secure Connection</h4><p>256-bit encrypted login</p></div></div>
+        </div>
+        <div class="footer"><p>© 2024 ALUMAYER INDIA PRIVATE LIMITED</p></div>
+    </div>
+    <script>
+        function togglePassword() { const pwd = document.querySelector('input[name="password"]'); const icon = document.getElementById('toggleIcon'); pwd.type = pwd.type === 'password' ? 'text' : 'password'; icon.className = pwd.type === 'password' ? 'far fa-eye' : 'far fa-eye-slash'; }
+        function showHelp() { alert('Contact IT Support: support@alumayerindia.com'); }
+        {% if error %}setTimeout(() => { const error = document.querySelector('.error-message'); if (error) error.remove(); }, 5000);{% endif %}
+    </script>
+</body>
+</html>

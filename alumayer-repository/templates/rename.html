@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Rename File - ALUMAYER INDIA</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: #1e293b;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-section img {
+            height: 40px;
+            width: auto;
+            transition: transform 0.2s;
+        }
+
+        .logo-section img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-section h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 24px;
+            flex: 1;
+        }
+
+        /* Rename Card */
+        .rename-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        /* Header Section */
+        .rename-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .rename-header .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .rename-header .icon-wrapper i {
+            font-size: 2.5rem;
+            color: #2563eb;
+        }
+
+        .rename-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .rename-header p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* File Info Card */
+        .file-info {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 32px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .file-icon {
+            width: 56px;
+            height: 56px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            font-size: 1.8rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .file-details {
+            flex: 1;
+        }
+
+        .file-details .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .file-details .filename {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #0f172a;
+            word-break: break-all;
+        }
+
+        /* Form Styles */
+        .rename-form {
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            color: #94a3b8;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #94a3b8;
+        }
+
+        /* Extension hint */
+        .extension-hint {
+            margin-top: 8px;
+            font-size: 0.875rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .extension-hint i {
+            color: #2563eb;
+            font-size: 0.875rem;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Warning Message */
+        .warning-message {
+            background: #fffbeb;
+            border: 1px solid #fef3c7;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .warning-message i {
+            color: #f59e0b;
+            font-size: 1.1rem;
+        }
+
+        .warning-message span {
+            color: #92400e;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: #64748b;
+            font-size: 0.875rem;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+            margin-top: auto;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .rename-card {
+                padding: 24px;
+            }
+
+            .rename-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .file-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .file-details {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Alumayer India Logo">
+                <h1>ALUMay INDIA</h1>
+            </div>
+            
+            <a href="/" class="nav-link">
+                <i class="fas fa-arrow-left"></i>
+                Back to Files
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="rename-card">
+            <!-- Header -->
+            <div class="rename-header">
+                <div class="icon-wrapper">
+                    <i class="fas fa-pencil-alt"></i>
+                </div>
+                <h2>Rename File</h2>
+                <p>Update the name of your file</p>
+            </div>
+
+            <!-- Current File Info -->
+            <div class="file-info">
+                <div class="file-icon">
+                    {% if old_name.endswith(('.pdf','.PDF')) %}
+                        <i class="fas fa-file-pdf"></i>
+                    {% elif old_name.endswith(('.doc','.docx')) %}
+                        <i class="fas fa-file-word"></i>
+                    {% elif old_name.endswith(('.txt','.md')) %}
+                        <i class="fas fa-file-alt"></i>
+                    {% elif old_name.endswith(('.jpg','.jpeg','.png','.gif','.bmp')) %}
+                        <i class="fas fa-file-image"></i>
+                    {% elif old_name.endswith(('.mp4','.avi','.mov','.wmv')) %}
+                        <i class="fas fa-file-video"></i>
+                    {% elif old_name.endswith(('.zip','.rar','.7z','.tar','.gz')) %}
+                        <i class="fas fa-file-archive"></i>
+                    {% else %}
+                        <i class="fas fa-file"></i>
+                    {% endif %}
+                </div>
+                <div class="file-details">
+                    <div class="label">Current Filename</div>
+                    <div class="filename" title="{{ old_name }}">{{ old_name }}</div>
+                </div>
+            </div>
+
+            <!-- Rename Form -->
+            <form method="post" class="rename-form" id="renameForm" onsubmit="return validateForm()">
+                <div class="form-group">
+                    <label for="new_name" class="form-label">New Filename</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-file input-icon"></i>
+                        <input 
+                            type="text" 
+                            class="form-input" 
+                            id="new_name" 
+                            name="new_name" 
+                            placeholder="Enter new file name"
+                            value="{{ old_name }}"
+                            required
+                            autofocus
+                        >
+                    </div>
+                    
+                    <!-- Extension hint -->
+                    <div class="extension-hint">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Include the file extension (e.g., .pdf, .jpg, .txt)</span>
+                    </div>
+                </div>
+
+                <!-- Warning for extension change -->
+                <div class="warning-message" id="extensionWarning" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Changing the file extension might make the file unusable</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <a href="/" class="btn btn-secondary">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i>
+                        Rename File
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2024 ALUMAYER INDIA PRIVATE LIMITED. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        (function() {
+            'use strict';
+
+            // Get the old filename and extract extension
+            const oldName = "{{ old_name }}";
+            const oldExtension = oldName.includes('.') ? oldName.substring(oldName.lastIndexOf('.')) : '';
+            
+            const newNameInput = document.getElementById('new_name');
+            const extensionWarning = document.getElementById('extensionWarning');
+
+            // Check for extension changes
+            if (newNameInput) {
+                newNameInput.addEventListener('input', function() {
+                    const newValue = this.value;
+                    const newExtension = newValue.includes('.') ? newValue.substring(newValue.lastIndexOf('.')) : '';
+                    
+                    // Show warning if extensions don't match and old extension exists
+                    if (oldExtension && newExtension && oldExtension !== newExtension) {
+                        extensionWarning.style.display = 'flex';
+                    } else {
+                        extensionWarning.style.display = 'none';
+                    }
+                });
+            }
+
+            // Form validation
+            window.validateForm = function() {
+                const newName = document.getElementById('new_name').value.trim();
+                
+                if (!newName) {
+                    alert('Please enter a new file name');
+                    return false;
+                }
+
+                // Check for invalid characters
+                const invalidChars = /[<>:"/\\|?*]/;
+                if (invalidChars.test(newName)) {
+                    alert('Filename contains invalid characters: < > : " / \\ | ? *');
+                    return false;
+                }
+
+                // Check if filename is too long
+                if (newName.length > 255) {
+                    alert('Filename is too long. Maximum length is 255 characters.');
+                    return false;
+                }
+
+                // Check if filename has extension
+                if (!newName.includes('.')) {
+                    if (!confirm('No file extension detected. Are you sure you want to continue?')) {
+                        return false;
+                    }
+                }
+
+                return true;
+            };
+        })();
+    </script>
+</body>
+</html>

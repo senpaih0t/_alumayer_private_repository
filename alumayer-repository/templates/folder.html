@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ALUMAYER INDIA | {{ folder }}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F0F4FA;
+            color: #1A2C3E;
+        }
+        .header {
+            background: white;
+            border-bottom: 2px solid #2563EB;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo-section { display: flex; align-items: center; gap: 16px; }
+        .logo-section img { height: 40px; }
+        .logo-section h1 { font-size: 1.2rem; color: #1A2C3E; }
+        .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+        .nav-link { padding: 8px 16px; border-radius: 40px; color: #5A6E85; text-decoration: none; font-weight: 500; transition: all 0.2s; }
+        .nav-link:hover { background: #EFF6FF; color: #2563EB; }
+
+        .container { max-width: 1400px; margin: 32px auto; padding: 0 32px; }
+        .breadcrumb {
+            background: white;
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin-bottom: 24px;
+            border: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .breadcrumb a { color: #2563EB; text-decoration: none; display: flex; align-items: center; gap: 4px; }
+        .breadcrumb .separator { color: #94A3B8; }
+        .breadcrumb .current { color: #1A2C3E; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+        
+        .folder-header {
+            background: white;
+            border-radius: 20px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            border: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .folder-info { display: flex; align-items: center; gap: 20px; }
+        .folder-icon { width: 64px; height: 64px; background: #EFF6FF; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #2563EB; font-size: 2rem; }
+        .folder-info-text h2 { font-size: 1.5rem; font-weight: 600; color: #1A2C3E; }
+        .folder-info-text p { color: #6C7F94; margin-top: 4px; }
+        
+        .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .action-btn.primary { background: #2563EB; color: white; }
+        .action-btn.primary:hover { background: #1D4ED8; transform: translateY(-2px); }
+        .action-btn.secondary { background: white; border: 1px solid #E2E8F0; color: #1A2C3E; }
+        .action-btn.secondary:hover { border-color: #2563EB; color: #2563EB; transform: translateY(-2px); }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .file-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #E2E8F0;
+            transition: all 0.2s;
+            position: relative;
+            cursor: pointer;
+        }
+        .file-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(0,0,0,0.1); border-color: #2563EB; }
+        .file-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 12px; }
+        .file-icon.folder { background: #EFF6FF; color: #2563EB; }
+        .file-icon.pdf { background: #FEF2F2; color: #DC2626; }
+        .file-icon.doc { background: #EFF6FF; color: #2563EB; }
+        .file-icon.image { background: #F0FDF4; color: #10B981; }
+        .file-name { font-weight: 600; margin-bottom: 8px; word-break: break-word; }
+        .file-meta { display: flex; gap: 12px; font-size: 0.7rem; color: #6C7F94; margin-bottom: 12px; }
+        .file-actions { 
+            display: flex; 
+            gap: 8px; 
+            flex-wrap: wrap; 
+            margin-top: 8px;
+            border-top: 1px solid #E2E8F0;
+            padding-top: 12px;
+        }
+        .btn {
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            text-decoration: none;
+            background: #F8FAFC;
+            color: #5A6E85;
+            border: 1px solid #E2E8F0;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .btn:hover { background: #2563EB; color: white; border-color: #2563EB; }
+        .btn.remove:hover { background: #EF4444; border-color: #EF4444; }
+        .star-btn { 
+            position: absolute; 
+            top: 16px; 
+            right: 16px; 
+            color: #CBD5E1; 
+            font-size: 1rem; 
+            text-decoration: none;
+            background: white;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        .star-btn.active { color: #F59E0B; }
+        .star-btn:hover { color: #F59E0B; transform: scale(1.1); background: #FEF3C7; }
+        .empty-state { text-align: center; padding: 60px; background: white; border-radius: 20px; border: 1px solid #E2E8F0; grid-column: 1/-1; }
+        .empty-state i { font-size: 4rem; color: #CBD5E1; margin-bottom: 16px; }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 32px;
+            max-width: 460px;
+            width: 90%;
+        }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .modal-header h3 { font-size: 1.3rem; font-weight: 600; }
+        .close-modal { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #94A3B8; transition: all 0.2s; }
+        .close-modal:hover { color: #EF4444; transform: rotate(90deg); }
+        .upload-zone {
+            border: 2px dashed #E2E8F0;
+            border-radius: 16px;
+            padding: 32px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 20px;
+        }
+        .upload-zone:hover { border-color: #2563EB; background: #EFF6FF; }
+        .upload-zone i { font-size: 2rem; color: #2563EB; margin-bottom: 12px; }
+        .modal-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; }
+        .modal-btn { padding: 10px 24px; border-radius: 40px; font-weight: 500; cursor: pointer; border: none; }
+        .modal-btn.primary { background: #2563EB; color: white; }
+        .modal-btn.secondary { background: #F1F5F9; color: #5A6E85; }
+
+        @media (max-width: 768px) { 
+            .files-grid { grid-template-columns: 1fr; } 
+            .header { flex-direction: column; gap: 16px; text-align: center; } 
+            .logo-section { flex-direction: column; }
+            .folder-header { flex-direction: column; text-align: center; }
+            .folder-info { flex-direction: column; }
+            .action-buttons { justify-content: center; }
+            .breadcrumb { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Alumayer India">
+            <h1>ALUMAYER INDIA</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a>
+            {% if admin %}<a href="/dashboard" class="nav-link"><i class="fas fa-chart-pie"></i> Dashboard</a>{% endif %}
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="/"><i class="fas fa-home"></i> Home</a>
+            {% set parts = folder.split('/') %}
+            {% set current_path = '' %}
+            {% for part in parts %}
+                {% if part %}
+                    {% set current_path = current_path + '/' + part %}
+                    <span class="separator"><i class="fas fa-chevron-right"></i></span>
+                    <a href="/folder/{{ current_path.lstrip('/') }}"><i class="fas fa-folder"></i> {{ part }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if not parts or folder == '' or folder == '/' %}
+                <span class="separator"><i class="fas fa-chevron-right"></i></span>
+                <span class="current"><i class="fas fa-folder"></i> {{ folder if folder else 'Root' }}</span>
+            {% endif %}
+        </div>
+
+        <div class="folder-header">
+            <div class="folder-info">
+                <div class="folder-icon"><i class="fas fa-folder"></i></div>
+                <div class="folder-info-text">
+                    <h2>{{ folder if folder != '/' else 'Root Directory' }}</h2>
+                    <p><i class="fas fa-files"></i> {{ items|length }} item(s)</p>
+                </div>
+            </div>
+            {% if admin %}
+            <div class="action-buttons">
+                <button class="action-btn primary" onclick="showCreateFolderModal()">
+                    <i class="fas fa-folder-plus"></i> Create Subfolder
+                </button>
+                <button class="action-btn primary" onclick="showUploadModal()">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload to Folder
+                </button>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="files-grid">
+            {% for item in items %}
+            <div class="file-card" ondblclick="{% if item[5] == 'folder' %}window.location.href='/folder/{{ item[2].rstrip('/') }}'{% else %}window.open('/view/{{ item[2] }}', '_blank'){% endif %}">
+                <a href="/star/{{ item[0] }}" class="star-btn {{ 'active' if item[4] == 1 else '' }}" onclick="event.stopPropagation()">
+                    <i class="fas fa-star"></i>
+                </a>
+                <div class="file-icon 
+                    {% if item[5] == 'folder' %}folder
+                    {% elif item[1].endswith(('.pdf','.PDF')) %}pdf
+                    {% elif item[1].endswith(('.doc','.docx','.txt','.md')) %}doc
+                    {% elif item[1].endswith(('.jpg','.jpeg','.png','.gif','.bmp')) %}image
+                    {% endif %}">
+                    {% if item[5] == 'folder' %}
+                        <i class="fas fa-folder"></i>
+                    {% elif item[1].endswith(('.pdf','.PDF')) %}
+                        <i class="fas fa-file-pdf"></i>
+                    {% elif item[1].endswith(('.doc','.docx')) %}
+                        <i class="fas fa-file-word"></i>
+                    {% elif item[1].endswith(('.jpg','.jpeg','.png','.gif','.bmp')) %}
+                        <i class="fas fa-file-image"></i>
+                    {% else %}
+                        <i class="fas fa-file"></i>
+                    {% endif %}
+                </div>
+                <div class="file-name">{{ item[1][:35] + '...' if item[1]|length > 35 else item[1] }}</div>
+                <div class="file-meta">
+                    <span><i class="far fa-calendar"></i> {{ item[3][:10] }}</span>
+                    {% if item[6] and item[5] != 'folder' %}
+                    <span><i class="far fa-file"></i> {{ (item[6] / 1024)|round(1) }} KB</span>
+                    {% endif %}
+                </div>
+                <div class="file-actions">
+                    {% if item[5] == 'folder' %}
+                        <a href="/folder/{{ item[2].rstrip('/') }}" class="btn">
+                            <i class="fas fa-folder-open"></i> Open
+                        </a>
+                    {% else %}
+                        <a href="/view/{{ item[2] }}" class="btn" target="_blank">
+                            <i class="fas fa-eye"></i> View
+                        </a>
+                        <a href="/download/{{ item[2] }}" class="btn">
+                            <i class="fas fa-download"></i>
+                        </a>
+                    {% endif %}
+                    
+                    {% if admin %}
+                        {# REMOVE FROM FOLDER BUTTON - Appears only in subfolders for files #}
+                        {% if folder != '/' and folder != '' and item[5] != 'folder' %}
+                        <a href="/remove-from-folder/{{ item[0] }}" class="btn remove" onclick="event.stopPropagation(); return confirm('Move this file from "{{ folder }}" to the root directory?')">
+                            <i class="fas fa-arrow-up"></i> Remove
+                        </a>
+                        {% endif %}
+                        
+                        {# DELETE BUTTON - For both files and folders #}
+                        <a href="/delete/{{ item[0] }}" class="btn remove" onclick="event.stopPropagation(); return confirm('Delete this item permanently?')">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-folder-open"></i>
+                <h3>This folder is empty</h3>
+                <p>Upload files or create subfolders using the buttons above</p>
+                {% if admin %}
+                <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px;">
+                    <button class="action-btn primary" onclick="showCreateFolderModal()">
+                        <i class="fas fa-folder-plus"></i> Create Subfolder
+                    </button>
+                    <button class="action-btn primary" onclick="showUploadModal()">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Files
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cloud-upload-alt" style="color: #2563EB;"></i> Upload to {{ folder if folder != '/' else 'Root' }}</h3>
+                <button class="close-modal" onclick="hideUploadModal()">&times;</button>
+            </div>
+            <form action="/upload-to-folder" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="folder_path" value="{{ folder if folder != '/' else '' }}">
+                <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h4>Click to select files</h4>
+                    <p>Choose files to upload to this folder</p>
+                    <small>Supports: PDF, DOC, Images, ZIP (Max 500MB)</small>
+                    <input type="file" name="files" id="fileInput" multiple style="display: none;" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn secondary" onclick="hideUploadModal()">Cancel</button>
+                    <button type="submit" class="modal-btn primary">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Subfolder Modal -->
+    <div class="modal-overlay" id="createFolderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-folder-plus" style="color: #2563EB;"></i> Create Subfolder in "{{ folder if folder != '/' else 'Root' }}"</h3>
+                <button class="close-modal" onclick="hideCreateFolderModal()">&times;</button>
+            </div>
+            <form action="/create-folder" method="post">
+                <input type="hidden" name="current_folder" value="{{ folder if folder != '/' else '' }}">
+                <input type="text" name="folder_name" class="search-input" placeholder="Enter subfolder name (e.g., 'Reports', 'Invoices')" required style="margin-bottom: 20px; width: 100%; padding: 12px; border: 1px solid #E2E8F0; border-radius: 12px;">
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn secondary" onclick="hideCreateFolderModal()">Cancel</button>
+                    <button type="submit" class="modal-btn primary">Create Subfolder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function showUploadModal() { 
+            document.getElementById('uploadModal').classList.add('active'); 
+            document.body.style.overflow = 'hidden';
+        }
+        function hideUploadModal() { 
+            document.getElementById('uploadModal').classList.remove('active'); 
+            document.body.style.overflow = 'auto';
+        }
+        
+        function showCreateFolderModal() { 
+            document.getElementById('createFolderModal').classList.add('active'); 
+            document.body.style.overflow = 'hidden';
+        }
+        function hideCreateFolderModal() { 
+            document.getElementById('createFolderModal').classList.remove('active'); 
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(e) { 
+            if (e.target.classList.contains('modal-overlay')) {
+                e.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        // Auto-hide flash messages
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.flash-message');
+            alerts.forEach(alert => {
+                alert.style.transition = 'opacity 0.5s';
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 500);
+            });
+        }, 5000);
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>

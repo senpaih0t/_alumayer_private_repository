@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ALUMAYER INDIA | Admin Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F0F4FA;
+            color: #1A2C3E;
+        }
+        .header {
+            background: white;
+            border-bottom: 2px solid #2563EB;
+            padding: 16px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-section { display: flex; align-items: center; gap: 16px; }
+        .logo-section img { height: 45px; }
+        .logo-section h1 { font-size: 1.3rem; font-weight: 700; color: #1A2C3E; }
+        .nav-links { display: flex; gap: 12px; }
+        .nav-link { padding: 8px 20px; border-radius: 40px; color: #5A6E85; text-decoration: none; font-weight: 500; transition: all 0.2s; }
+        .nav-link:hover { background: #EFF6FF; color: #2563EB; }
+        .nav-link.primary { background: #2563EB; color: white; }
+        .main-container { max-width: 1400px; margin: 32px auto; padding: 0 32px; }
+        
+        .page-header { margin-bottom: 32px; }
+        .page-header h1 { font-size: 2rem; font-weight: 700; color: #1A2C3E; display: flex; align-items: center; gap: 12px; }
+        .page-header p { color: #5A6E85; margin-top: 8px; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid #E2E8F0;
+            transition: all 0.2s;
+        }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); border-color: #2563EB; }
+        .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 16px; }
+        .stat-icon.blue { background: #EFF6FF; color: #2563EB; }
+        .stat-icon.green { background: #F0FDF4; color: #10B981; }
+        .stat-icon.purple { background: #F3E8FF; color: #8B5CF6; }
+        .stat-icon.orange { background: #FFEDD5; color: #F59E0B; }
+        .stat-number { font-size: 2rem; font-weight: 700; color: #1A2C3E; line-height: 1.2; margin-bottom: 4px; }
+        .stat-label { font-size: 0.85rem; color: #6C7F94; }
+        
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .chart-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid #E2E8F0;
+        }
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .chart-header h3 { font-size: 1.1rem; font-weight: 600; color: #1A2C3E; display: flex; align-items: center; gap: 8px; }
+        .badge { padding: 4px 12px; background: #F1F5F9; border-radius: 40px; font-size: 0.75rem; color: #5A6E85; }
+        .chart-container { height: 250px; position: relative; }
+        
+        .type-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #E2E8F0;
+        }
+        .type-item { text-align: center; padding: 12px; background: #F8FAFC; border-radius: 12px; }
+        .type-count { font-size: 1.3rem; font-weight: 700; color: #1A2C3E; }
+        .type-label { font-size: 0.75rem; color: #6C7F94; }
+        
+        .recent-section {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #E2E8F0;
+            overflow: hidden;
+        }
+        .section-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .section-header h2 { font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .table-container { overflow-x: auto; padding: 0 20px 20px 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 16px; background: #F8FAFC; font-weight: 600; color: #5A6E85; border-bottom: 1px solid #E2E8F0; }
+        td { padding: 16px; border-bottom: 1px solid #F1F5F9; }
+        tr:hover td { background: #F8FAFC; }
+        .file-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .file-icon.pdf { background: #FEF2F2; color: #DC2626; }
+        .file-icon.doc { background: #EFF6FF; color: #2563EB; }
+        .file-icon.image { background: #F0FDF4; color: #10B981; }
+        .status-badge { padding: 4px 12px; border-radius: 40px; font-size: 0.75rem; font-weight: 600; }
+        .status-badge.starred { background: #FEF3C7; color: #D97706; }
+        .status-badge.new { background: #DCFCE7; color: #10B981; }
+        .empty-state { text-align: center; padding: 60px; color: #94A3B8; }
+        
+        @media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .charts-row { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .stats-grid { grid-template-columns: 1fr; } .header-content { flex-direction: column; gap: 16px; } .logo-section { flex-direction: column; text-align: center; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Alumayer India">
+                <h1>ALUMAYER INDIA PRIVATE LIMITED</h1>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/logout" class="nav-link primary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="page-header">
+            <h1><i class="fas fa-chart-pie" style="color: #2563EB;"></i> Admin Dashboard</h1>
+            <p><i class="fas fa-circle" style="font-size: 0.5rem; color: #10B981;"></i> Real-time system overview</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-files"></i></div><div class="stat-number">{{ total_files }}</div><div class="stat-label">Total Files</div><div style="margin-top: 8px; font-size: 0.75rem; color: #10B981;"><i class="fas fa-arrow-up"></i> +{{ monthly_change }}%</div></div>
+            <div class="stat-card"><div class="stat-icon green"><i class="fas fa-folder"></i></div><div class="stat-number">{{ total_folders }}</div><div class="stat-label">Folders</div></div>
+            <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-star"></i></div><div class="stat-number">{{ starred_files }}</div><div class="stat-label">Starred Files</div></div>
+            <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-database"></i></div><div class="stat-number">{{ storage_used }} MB</div><div class="stat-label">Storage Used</div><div class="progress-bar" style="margin-top: 8px; height: 4px; background: #E2E8F0; border-radius: 2px; overflow: hidden;"><div style="width: {{ storage_percent }}%; height: 100%; background: #2563EB; border-radius: 2px;"></div></div></div>
+        </div>
+
+        <div class="charts-row">
+            <div class="chart-card"><div class="chart-header"><h3><i class="fas fa-chart-line" style="color: #2563EB;"></i> Weekly Activity</h3><span class="badge">Last 7 days</span></div><div class="chart-container"><canvas id="activityChart"></canvas></div></div>
+            <div class="chart-card"><div class="chart-header"><h3><i class="fas fa-chart-pie" style="color: #2563EB;"></i> File Types</h3></div><div class="chart-container"><canvas id="pieChart"></canvas></div><div class="type-summary"><div class="type-item"><div class="type-count">{{ pdf_count }}</div><div class="type-label">PDF</div></div><div class="type-item"><div class="type-count">{{ doc_count }}</div><div class="type-label">Documents</div></div><div class="type-item"><div class="type-count">{{ image_count }}</div><div class="type-label">Images</div></div><div class="type-item"><div class="type-count">{{ other_count }}</div><div class="type-label">Other</div></div></div></div>
+        </div>
+
+        <div class="recent-section">
+            <div class="section-header"><h2><i class="fas fa-clock" style="color: #2563EB;"></i> Recent Activity</h2><span class="badge">{{ recent_items|length }} new</span></div>
+            {% if recent_items %}
+            <div class="table-container">
+                <table><thead><tr><th>File</th><th>Type</th><th>Date</th><th>Size</th><th>Status</th></tr></thead><tbody>
+                    {% for item in recent_items %}
+                    <tr><td><div style="display: flex; align-items: center; gap: 10px;"><div class="file-icon {% if item[1].endswith('.pdf') %}pdf{% elif item[1].endswith(('.doc','.docx')) %}doc{% elif item[1].endswith(('.jpg','.png')) %}image{% endif %}"><i class="fas {% if item[1].endswith('.pdf') %}fa-file-pdf{% elif item[1].endswith(('.doc','.docx')) %}fa-file-word{% elif item[1].endswith(('.jpg','.png')) %}fa-file-image{% else %}fa-file{% endif %}"></i></div><strong>{{ item[1][:25] + '...' if item[1]|length > 25 else item[1] }}</strong></div></td><td>{{ item[5]|upper }}</td><td>{{ item[3][:10] }}</td><td>{{ (item[6] / 1024)|round(1) if item[6] else 0 }} KB</td><td><span class="status-badge {{ 'starred' if item[4] else 'new' }}">{{ '⭐ Starred' if item[4] else 'New' }}</span></td></tr>
+                    {% endfor %}
+                </tbody></table>
+            </div>
+            {% else %}<div class="empty-state"><i class="fas fa-cloud-upload-alt" style="font-size: 3rem; margin-bottom: 16px;"></i><p>No recent activity</p></div>{% endif %}
+        </div>
+    </div>
+
+    <script>
+        new Chart(document.getElementById('activityChart'), { type: 'line', data: { labels: {{ week_labels | tojson }}, datasets: [{ data: {{ week_data | tojson }}, borderColor: '#2563EB', backgroundColor: 'rgba(37, 99, 235, 0.05)', tension: 0.4, fill: true, pointBackgroundColor: '#2563EB', pointRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#E2E8F0' } } } } });
+        new Chart(document.getElementById('pieChart'), { type: 'doughnut', data: { labels: ['PDF', 'Documents', 'Images', 'Others'], datasets: [{ data: [{{ pdf_count }}, {{ doc_count }}, {{ image_count }}, {{ other_count }}], backgroundColor: ['#DC2626', '#2563EB', '#10B981', '#94A3B8'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }, cutout: '65%' } });
+    </script>
+</body>
+</html>
